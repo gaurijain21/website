@@ -6,6 +6,7 @@ const awards = [
   { title: "1st place", detail: "Launchpad Entrepreneurship Competition" },
   { title: "Dean's Honors", detail: "UC Santa Cruz · GPA 3.96" },
   { title: "AWS Certified", detail: "Cloud Practitioner" },
+  { title: "Adobe Certified", detail: "Document Cloud Business Practitioner · 2026" },
 ];
 
 export function RecognitionSection() {
