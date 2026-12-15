@@ -23,7 +23,7 @@ const roles: Role[] = [
     logo: benetechLogo,
   },
   {
-    when: "Apr 2026 - Present",
+    when: "Apr - Jun 2026",
     role: "Software Engineer Intern",
     org: "Overture Maps Foundation",
     what: "Geospatial pipelines linking places to buildings and addresses, with confidence scoring on noisy map data.",

@@ -4,6 +4,7 @@ const awards = [
   { title: "NVIDIA Inception", detail: "SignLemon accepted", highlight: true },
   { title: "Top 2", detail: "NVIDIA x ASUS Hackathon" },
   { title: "1st place", detail: "Launchpad Entrepreneurship Competition" },
+  { title: "Top 15 finalist", detail: "Startup World Cup" },
   { title: "Dean's Honors", detail: "UC Santa Cruz · GPA 3.96" },
   { title: "AWS Certified", detail: "Cloud Practitioner" },
   { title: "Adobe Certified", detail: "Document Cloud Business Practitioner" },
