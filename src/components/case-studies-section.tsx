@@ -1,17 +1,51 @@
-import React from "react";
+import React, { useState } from "react";
 import { AgentAvatar } from "./avatars";
 import nvidiaInception from "../assets/images/nvidia-inception.webp";
 import cherryWheelsCovers from "../assets/images/cherrywheels-covers.png";
-import signLemonHello from "../assets/images/signlemon-hello.webp";
+import signLemonHelloGif from "../assets/images/signlemon-hello.gif";
+import signLemonHelloStill from "../assets/images/signlemon-hello.webp";
 
-// SignLemon demos. Each one needs a short description for screen readers.
-const signLemonMedia: { src: string; alt: string; caption: string }[] = [
+type Demo = { animated: string; still: string; alt: string; caption: string };
+
+// SignLemon demos. Each one needs a short description for screen readers,
+// and a still frame to show when paused.
+const signLemonMedia: Demo[] = [
   {
-    src: signLemonHello,
-    alt: "SignLemon stick figure with a colored hand at its forehead, signing \"Hello\"",
+    animated: signLemonHelloGif,
+    still: signLemonHelloStill,
+    alt: "SignLemon stick figure signing \"Hello\" with a colored hand at its forehead",
     caption: "\"Hello\", signed by SignLemon",
   },
 ];
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function SignDemo({ demo }: { demo: Demo }) {
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+
+  return (
+    <figure className="mx-auto w-full max-w-md">
+      <img
+        src={playing ? demo.animated : demo.still}
+        alt={demo.alt}
+        width={754}
+        height={734}
+        className="block h-auto w-full rounded-2xl bg-white"
+      />
+      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm text-[#BDB7AA]">
+        <span>{demo.caption}</span>
+        <button
+          type="button"
+          onClick={() => setPlaying(!playing)}
+          className="min-h-11 rounded-full border border-[#BDB7AA] px-4 font-semibold text-oat hover:bg-[#34343E]"
+        >
+          {playing ? "Pause animation" : "Play animation"}
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
 
 const stats = [
   { value: "4,600+", label: "signs and phrases" },
@@ -71,12 +105,9 @@ function SignLemon() {
 
       <div className="min-w-0 flex-[1_1_22rem]">
         {signLemonMedia.length > 0 ? (
-          <div className={`grid gap-3.5 ${signLemonMedia.length > 1 ? "grid-cols-2" : ""}`}>
-            {signLemonMedia.map((item, i) => (
-              <figure key={item.src} className={i === 0 ? "col-span-2" : ""}>
-                <img src={item.src} alt={item.alt} className="mx-auto block h-auto w-full max-w-md rounded-2xl bg-white" />
-                <figcaption className="mt-2 text-center text-sm text-[#BDB7AA]">{item.caption}</figcaption>
-              </figure>
+          <div className="flex flex-col gap-6">
+            {signLemonMedia.map((demo) => (
+              <SignDemo key={demo.animated} demo={demo} />
             ))}
           </div>
         ) : (
