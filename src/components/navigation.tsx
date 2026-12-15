@@ -1,39 +1,73 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import profilePhoto from "./Gauri.png";
 
-export function Navigation() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+const textSizes = [
+  { label: "Normal text size", px: 16, glyph: "text-[13px]" },
+  { label: "Larger text", px: 18, glyph: "text-[16px]" },
+  { label: "Largest text", px: 20, glyph: "text-[19px]" },
+];
 
-  const navItems = [
-    { id: "about", label: "About" },
-    { id: "education", label: "Education" },
-    { id: "experience", label: "Experience" },
-    { id: "projects", label: "Projects" },
-    { id: "certifications", label: "Awards & Recognition" },
-    { id: "skills", label: "Skills" },
-  ];
+const links = [
+  { href: "#work", label: "Work" },
+  { href: "#research", label: "Research" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
+
+function TextSizeSwitch() {
+  const [size, setSize] = useState(() => {
+    const saved = Number(localStorage.getItem("text-size"));
+    return Number.isInteger(saved) && saved >= 0 && saved < textSizes.length ? saved : 0;
+  });
+
+  useEffect(() => {
+    document.documentElement.style.fontSize = `${textSizes[size].px}px`;
+    localStorage.setItem("text-size", String(size));
+  }, [size]);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex justify-center overflow-x-auto py-3">
-          <div className="flex min-w-max gap-2 sm:gap-3">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-blue-50 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+    <div role="group" aria-label="Text size" className="flex items-center gap-1 rounded-full border border-[#D8D0BE] bg-card p-1">
+      {textSizes.map((option, i) => (
+        <button
+          key={option.label}
+          type="button"
+          aria-label={option.label}
+          aria-pressed={size === i}
+          onClick={() => setSize(i)}
+          className={`h-11 w-11 rounded-full font-bold ${option.glyph} ${
+            size === i ? "bg-ink text-white" : "bg-transparent text-ink hover:bg-oat"
+          }`}
+        >
+          A
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Navigation() {
+  return (
+    <header className="border-b border-line">
+      <a
+        href="#main"
+        className="absolute -left-[9999px] top-3 z-50 rounded-full bg-ink px-5 py-3 font-semibold text-white focus:left-4"
+      >
+        Skip to main content
+      </a>
+      <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="#main" className="flex items-center gap-3 font-display text-lg font-bold text-ink no-underline">
+          <img src={profilePhoto} alt="" className="h-10 w-10 rounded-full object-cover" />
+          Gauri Jain
+        </a>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} className="inline-block px-1 py-2.5 text-[0.95rem] font-medium text-ink no-underline hover:underline">
+              {link.label}
+            </a>
+          ))}
+          <TextSizeSwitch />
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

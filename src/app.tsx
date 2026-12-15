@@ -1,28 +1,29 @@
 import React from "react";
 
 import { Navigation } from "./components/navigation";
-import { ProfileSection } from "./components/profile-section";
-import { AboutSection } from "./components/about-section";
-import { EducationSection } from "./components/education-section";
-import { ExperienceSection } from "./components/experience-section";
+import { HeroSection } from "./components/hero-section";
+import { CaseStudiesSection } from "./components/case-studies-section";
 import { ProjectsSection } from "./components/projects-section";
-import { CertificationsSection } from "./components/certifications-section";
-import { SkillsSection } from "./components/skills-section";
+import { ResearchSection } from "./components/research-section";
+import { ExperienceSection } from "./components/experience-section";
+import { RecognitionSection } from "./components/recognition-section";
+import { ContactSection } from "./components/contact-section";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-950">
+    <div className="min-h-screen bg-oat font-sans text-ink">
       <Navigation />
 
-      <main>
-        <ProfileSection />
-        <AboutSection />
-        <EducationSection />
-        <ExperienceSection />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <HeroSection />
+        <CaseStudiesSection />
         <ProjectsSection />
-        <CertificationsSection />
-        <SkillsSection />
+        <ResearchSection />
+        <ExperienceSection />
+        <RecognitionSection />
       </main>
+
+      <ContactSection />
     </div>
   );
 }
