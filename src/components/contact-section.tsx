@@ -28,10 +28,13 @@ export function ContactSection() {
             GitHub
           </a>
         </div>
-        <p className="mt-8 border-t border-[#45454F] pt-6 text-sm text-[#BDB7AA]">
-          This site works with a keyboard (with a skip link and visible focus), meets WCAG AA contrast, lets you change
-          the text size, and skips animation if your device asks for less motion.
-        </p>
+        <div className="mt-8 flex flex-col gap-2 border-t border-[#45454F] pt-6 text-sm text-[#BDB7AA]">
+          <p>
+            This site works with a keyboard (with a skip link and visible focus), meets WCAG AA contrast, lets you change
+            the text size, and skips animation if your device asks for less motion.
+          </p>
+          <p className="text-oat">Built with love, and for everyone, by Gauri Jain.</p>
+        </div>
       </div>
     </footer>
   );

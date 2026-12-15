@@ -52,6 +52,12 @@ export function HeroSection() {
           >
             Email me
           </a>
+          <a
+            href="https://www.linkedin.com/in/gaurijain21"
+            className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-6 font-semibold text-ink no-underline hover:bg-card"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
 

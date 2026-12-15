@@ -2,10 +2,16 @@ import React from "react";
 import { AgentAvatar } from "./avatars";
 import nvidiaInception from "../assets/images/nvidia-inception.webp";
 import cherryWheelsCovers from "../assets/images/cherrywheels-covers.png";
+import signLemonHello from "../assets/images/signlemon-hello.webp";
 
-// Add SignLemon GIFs here (put the files in src/assets/images and import them).
-// Each one needs a short description for screen readers, e.g. "Stick figure signing 'thank you'".
-const signLemonMedia: { src: string; alt: string }[] = [];
+// SignLemon demos. Each one needs a short description for screen readers.
+const signLemonMedia: { src: string; alt: string; caption: string }[] = [
+  {
+    src: signLemonHello,
+    alt: "SignLemon stick figure with a colored hand at its forehead, signing \"Hello\"",
+    caption: "\"Hello\", signed by SignLemon",
+  },
+];
 
 const stats = [
   { value: "4,600+", label: "signs and phrases" },
@@ -49,7 +55,7 @@ function SignLemon() {
             </div>
           ))}
         </dl>
-        <p className="text-sm text-[#BDB7AA]">Accessibility · AI · Engineering — Next.js, TypeScript, Firebase, Gemini API</p>
+        <p className="text-sm text-[#BDB7AA]">Accessibility · AI · Engineering · Next.js, TypeScript, Firebase, Gemini API</p>
         <div className="flex flex-wrap items-center gap-5">
           <a
             href="https://signlemon.com/"
@@ -65,14 +71,12 @@ function SignLemon() {
 
       <div className="min-w-0 flex-[1_1_22rem]">
         {signLemonMedia.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className={`grid gap-3.5 ${signLemonMedia.length > 1 ? "grid-cols-2" : ""}`}>
             {signLemonMedia.map((item, i) => (
-              <img
-                key={item.src}
-                src={item.src}
-                alt={item.alt}
-                className={`w-full rounded-2xl bg-[#34343E] object-cover ${i === 0 ? "col-span-2 aspect-[16/10]" : "aspect-square"}`}
-              />
+              <figure key={item.src} className={i === 0 ? "col-span-2" : ""}>
+                <img src={item.src} alt={item.alt} className="mx-auto block h-auto w-full max-w-md rounded-2xl bg-white" />
+                <figcaption className="mt-2 text-center text-sm text-[#BDB7AA]">{item.caption}</figcaption>
+              </figure>
             ))}
           </div>
         ) : (
