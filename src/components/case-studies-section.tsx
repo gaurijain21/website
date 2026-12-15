@@ -18,6 +18,20 @@ const signLemonMedia: Demo[] = [
   },
 ];
 
+// The badge file has uneven white space around its border, so crop to the border box.
+function NvidiaBadge({ className = "" }: { className?: string }) {
+  return (
+    <div className={`overflow-hidden bg-white ${className}`} style={{ aspectRatio: "1798 / 661" }}>
+      <img
+        src={nvidiaInception}
+        alt="NVIDIA Inception Program"
+        className="block max-w-none"
+        style={{ width: "111.23%", marginTop: "-3.89%" }}
+      />
+    </div>
+  );
+}
+
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -98,7 +112,7 @@ function SignLemon() {
             Try SignLemon
           </a>
           {signLemonMedia.length > 0 && (
-            <img src={nvidiaInception} alt="NVIDIA Inception Program" className="h-14 w-auto rounded-lg bg-white" />
+            <NvidiaBadge className="h-14" />
           )}
         </div>
       </div>
@@ -112,7 +126,7 @@ function SignLemon() {
           </div>
         ) : (
           <div className="flex items-center justify-center rounded-2xl bg-white p-8">
-            <img src={nvidiaInception} alt="NVIDIA Inception Program" className="w-full max-w-sm" />
+            <NvidiaBadge className="w-full max-w-sm" />
           </div>
         )}
       </div>
