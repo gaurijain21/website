@@ -1,6 +1,6 @@
 import React from "react";
 
-type AvatarProps = { size?: number };
+type AvatarProps = { size?: number; className?: string };
 
 function Eyes({ y = 72 }: { y?: number }) {
   return (
@@ -13,9 +13,9 @@ function Eyes({ y = 72 }: { y?: number }) {
   );
 }
 
-function Frame({ id, size, bg, children }: { id: string; size: number; bg: string; children: React.ReactNode }) {
+function Frame({ id, size, bg, className, children }: { id: string; size: number; bg: string; className?: string; children: React.ReactNode }) {
   return (
-    <svg viewBox="0 0 120 120" width={size} height={size} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 120 120" width={size} height={size} className={className} aria-hidden="true" focusable="false">
       <defs>
         <clipPath id={id}>
           <circle cx="60" cy="60" r="60" />
@@ -29,9 +29,9 @@ function Frame({ id, size, bg, children }: { id: string; size: number; bg: strin
   );
 }
 
-export function AccessibilityAvatar({ size = 84 }: AvatarProps) {
+export function AccessibilityAvatar({ size = 84, className }: AvatarProps) {
   return (
-    <Frame id="av-a11y" size={size} bg="#DCE5D3">
+    <Frame id="av-a11y" size={size} className={className} bg="#DCE5D3">
       <rect x="32" y="44" width="56" height="70" rx="24" fill="#4B6487" />
       <rect x="20" y="100" width="80" height="24" rx="8" fill="#E7C96B" />
       <path d="M32 68 C32 34 88 34 88 68" fill="none" stroke="#22222A" strokeWidth="5" strokeLinecap="round" />
@@ -42,9 +42,9 @@ export function AccessibilityAvatar({ size = 84 }: AvatarProps) {
   );
 }
 
-export function ProductAvatar({ size = 84 }: AvatarProps) {
+export function ProductAvatar({ size = 84, className }: AvatarProps) {
   return (
-    <Frame id="av-product" size={size} bg="#E7DFEC">
+    <Frame id="av-product" size={size} className={className} bg="#E7DFEC">
       <rect x="32" y="44" width="56" height="70" rx="24" fill="#75608F" />
       <rect x="20" y="100" width="80" height="24" rx="8" fill="#F5F1E8" />
       <rect x="20" y="106" width="80" height="4" fill="#B0533C" />
@@ -59,6 +59,7 @@ export function ProductAvatar({ size = 84 }: AvatarProps) {
 
 export function AgentAvatar({
   size = 84,
+  className,
   id = "av-agent",
   bg = "#F3E8C8",
   body = "#6F8A5B",
@@ -67,7 +68,7 @@ export function AgentAvatar({
   cheeks = true,
 }: AvatarProps & { id?: string; bg?: string; body?: string; collar?: string; bulb?: string; cheeks?: boolean }) {
   return (
-    <Frame id={id} size={size} bg={bg}>
+    <Frame id={id} size={size} className={className} bg={bg}>
       <line x1="60" y1="46" x2="60" y2="28" stroke="#22222A" strokeWidth="3" strokeLinecap="round" />
       <circle cx="60" cy="24" r="6.5" fill={bulb} stroke="#22222A" strokeWidth="2.5" />
       <rect x="32" y="44" width="56" height="70" rx="24" fill={body} />
@@ -83,9 +84,9 @@ export function AgentAvatar({
   );
 }
 
-export function EngineeringAvatar({ size = 84 }: AvatarProps) {
+export function EngineeringAvatar({ size = 84, className }: AvatarProps) {
   return (
-    <Frame id="av-eng" size={size} bg="#F0DDD4">
+    <Frame id="av-eng" size={size} className={className} bg="#F0DDD4">
       <rect x="32" y="44" width="56" height="70" rx="24" fill="#B0533C" />
       <rect x="20" y="100" width="80" height="24" rx="8" fill="#6F8A5B" />
       <rect x="30" y="32" width="60" height="28" rx="14" fill="#4B6487" />

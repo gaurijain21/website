@@ -68,20 +68,21 @@ const roles: Role[] = [
 
 export function ExperienceSection() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      <h2 id="experience-title" className="mb-7 font-display text-4xl tracking-tight">
+    <section id="experience" aria-labelledby="experience-title" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-24">
+      <h2 id="experience-title" className="mb-5 font-display text-3xl tracking-tight sm:mb-7 sm:text-4xl">
         Experience
       </h2>
       <ol className="list-none border-t border-line p-0">
         {roles.map((item) => (
-          <li key={`${item.org}-${item.role}`} className="flex flex-wrap items-start gap-x-6 gap-y-2 border-b border-line py-5">
+          <li key={`${item.org}-${item.role}`} className="flex items-start gap-4 border-b border-line py-4 sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:py-5">
             <img
               src={item.logo}
               alt=""
-              className="h-[52px] w-[52px] shrink-0 rounded-[14px] border border-line bg-white object-contain p-1.5"
+              className="h-11 w-11 shrink-0 sm:h-[52px] sm:w-[52px] rounded-[14px] border border-line bg-white object-contain p-1.5"
             />
-            <span className="basis-40 pt-3 text-sm text-muted">{item.when}</span>
-            <div className="min-w-0 flex-[1_1_24rem] pt-2.5">
+            <span className="hidden basis-40 pt-3 text-sm text-muted sm:block">{item.when}</span>
+            <div className="min-w-0 flex-1 sm:flex-[1_1_24rem] sm:pt-2.5">
+              <p className="text-xs text-muted sm:hidden">{item.when}</p>
               <p className="text-[1.05rem] font-semibold">
                 {item.role} <span className="font-normal text-muted">· {item.org}</span>
               </p>

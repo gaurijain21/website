@@ -26,7 +26,7 @@ function TextSizeSwitch() {
   }, [size]);
 
   return (
-    <div role="group" aria-label="Text size" className="flex items-center gap-1 rounded-full border border-[#D8D0BE] bg-card p-1">
+    <div role="group" aria-label="Text size" className="hidden items-center gap-1 rounded-full border border-[#D8D0BE] bg-card p-1 sm:flex">
       {textSizes.map((option, i) => (
         <button
           key={option.label}
@@ -54,12 +54,12 @@ export function Navigation() {
       >
         Skip to main content
       </a>
-      <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3 sm:px-8 sm:py-4">
         <a href="#main" className="flex items-center gap-3 font-display text-lg font-bold text-ink no-underline">
           <img src={profilePhoto} alt="" className="h-10 w-10 rounded-full object-cover" />
           Gauri Jain
         </a>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5">
           {links.map((link) => (
             <a key={link.href} href={link.href} className="inline-block px-1 py-2.5 text-[0.95rem] font-medium text-ink no-underline hover:underline">
               {link.label}

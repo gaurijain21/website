@@ -6,8 +6,8 @@ const outlineButton =
 export function ContactSection() {
   return (
     <footer id="contact" className="bg-ink text-oat">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 pb-12 pt-24 sm:px-8">
-        <h2 className="max-w-[15em] font-display text-5xl leading-[1.05] tracking-tight">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pb-10 pt-14 sm:gap-8 sm:px-8 sm:pb-12 sm:pt-24">
+        <h2 className="max-w-[15em] font-display text-[2.2rem] leading-[1.05] tracking-tight sm:text-5xl">
           Building something? <span className="text-butter">Let's talk.</span>
         </h2>
         <p className="max-w-[36rem] text-[#CFC9BC]">

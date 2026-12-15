@@ -26,35 +26,35 @@ const team = [
 
 export function HeroSection() {
   return (
-    <section className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-5 pb-24 pt-20 sm:px-8">
+    <section className="mx-auto flex max-w-6xl flex-wrap items-center gap-10 px-5 pb-14 pt-10 sm:gap-14 sm:px-8 sm:pb-24 sm:pt-20">
       <div className="flex min-w-0 flex-[1_1_30rem] flex-col gap-6">
         <p className="text-sm font-semibold uppercase tracking-[0.08em] text-muted">
           Computer Science @ UC Santa Cruz · San Jose, CA
         </p>
-        <h1 className="font-display text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-[3.6rem]">
+        <h1 className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight sm:text-[3.6rem]">
           <span className="marker">Gauri Jain.</span> I bring together software engineering, product strategy, and
           agentic AI.
         </h1>
-        <p className="max-w-[34rem] text-lg text-muted">
+        <p className="max-w-[34rem] text-base text-muted sm:text-lg">
           A product-minded software engineer. I've launched two live products, SignLemon and CherryWheels, shipped
           code at Overture Maps and Benetech, and published accessibility research.
         </p>
         <div className="flex flex-wrap gap-3">
           <a
             href="#work"
-            className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-semibold text-white no-underline hover:bg-black"
+            className="inline-flex min-h-12 items-center rounded-full bg-ink px-4 text-[0.95rem] font-semibold sm:px-6 sm:text-base text-white no-underline hover:bg-black"
           >
             See my work
           </a>
           <a
             href="mailto:iamgaurijain@gmail.com"
-            className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-6 font-semibold text-ink no-underline hover:bg-card"
+            className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-4 text-[0.95rem] font-semibold sm:px-6 sm:text-base text-ink no-underline hover:bg-card"
           >
             Email me
           </a>
           <a
             href="https://www.linkedin.com/in/gaurijain21"
-            className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-6 font-semibold text-ink no-underline hover:bg-card"
+            className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-4 text-[0.95rem] font-semibold sm:px-6 sm:text-base text-ink no-underline hover:bg-card"
           >
             LinkedIn
           </a>
@@ -65,12 +65,12 @@ export function HeroSection() {
         <p className="mb-3.5 text-sm font-semibold text-muted">
           Meet the team <span className="font-normal">(it's all me)</span>
         </p>
-        <ul className="grid list-none grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-3.5 p-0">
+        <ul className="grid list-none grid-cols-2 gap-3 p-0 sm:gap-3.5">
           {team.map(({ name, Avatar, blurb }) => (
-            <li key={name} className="wiggle flex flex-col gap-2 rounded-3xl border border-line bg-card p-5">
-              <Avatar />
-              <p className="font-display text-lg font-semibold">{name}</p>
-              <p className="text-sm text-muted">{blurb}</p>
+            <li key={name} className="wiggle flex flex-col gap-1.5 rounded-3xl border border-line bg-card p-4 sm:gap-2 sm:p-5">
+              <Avatar className="h-auto w-16 sm:w-[84px]" />
+              <p className="font-display text-base font-semibold sm:text-lg">{name}</p>
+              <p className="text-xs text-muted sm:text-sm">{blurb}</p>
             </li>
           ))}
         </ul>

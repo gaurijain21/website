@@ -62,13 +62,13 @@ const projects: Project[] = [
 
 export function ProjectsSection() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
-      <h2 id="projects-title" className="mb-7 font-display text-4xl tracking-tight">
+    <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 sm:pb-24">
+      <h2 id="projects-title" className="mb-5 font-display text-3xl tracking-tight sm:mb-7 sm:text-4xl">
         More projects
       </h2>
       <ul className="grid list-none grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] gap-4 p-0">
         {projects.map((project) => (
-          <li key={project.name} className="lift flex flex-col gap-2.5 rounded-3xl border border-line bg-card p-6">
+          <li key={project.name} className="lift flex flex-col gap-2 rounded-3xl border border-line bg-card p-5 sm:gap-2.5 sm:p-6">
             <p className="text-xs font-semibold text-muted">{project.status}</p>
             <h3 className="font-display text-xl font-semibold">{project.name}</h3>
             <p className="flex-grow text-[0.95rem] text-muted">{project.description}</p>

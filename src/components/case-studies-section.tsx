@@ -69,17 +69,17 @@ const stats = [
 
 function SignLemon() {
   return (
-    <article aria-labelledby="signlemon-title" className="flex flex-wrap items-center gap-12 rounded-[2rem] bg-ink p-8 text-oat sm:p-12">
+    <article aria-labelledby="signlemon-title" className="flex flex-wrap items-center gap-8 rounded-[1.5rem] bg-ink p-5 text-oat sm:gap-12 sm:rounded-[2rem] sm:p-12">
       <div className="flex min-w-0 flex-[1_1_26rem] flex-col gap-5">
         <div className="flex flex-wrap items-center gap-3.5">
-          <h3 id="signlemon-title" className="font-display text-[2.8rem] leading-none tracking-tight text-butter">
+          <h3 id="signlemon-title" className="font-display text-[2rem] leading-none tracking-tight text-butter sm:text-[2.8rem]">
             SignLemon.com
           </h3>
           <span className="rounded-full border border-[#76B900] px-3 py-1.5 text-xs font-semibold text-[#A6E04A]">
             NVIDIA Inception member
           </span>
         </div>
-        <p className="text-xl leading-snug text-white">
+        <p className="text-lg leading-snug text-white sm:text-xl">
           Type any sentence, get it signed back as an AI-generated animation.
         </p>
         <div className="flex flex-col gap-2.5 text-[#CFC9BC]">
@@ -95,11 +95,11 @@ function SignLemon() {
             <strong className="text-white">Result.</strong> Real users, and accepted into NVIDIA Inception.
           </p>
         </div>
-        <dl className="mt-1 grid grid-cols-3 gap-4">
+        <dl className="mt-1 grid grid-cols-3 gap-3 sm:gap-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse border-t border-[#45454F] pt-3">
-              <dt className="text-sm text-[#BDB7AA]">{stat.label}</dt>
-              <dd className="font-display text-3xl font-semibold text-white">{stat.value}</dd>
+            <div key={stat.label} className="flex flex-col-reverse justify-end border-t border-[#45454F] pt-3">
+              <dt className="text-xs text-[#BDB7AA] sm:text-sm">{stat.label}</dt>
+              <dd className="font-display text-xl font-semibold text-white sm:text-3xl">{stat.value}</dd>
             </div>
           ))}
         </dl>
@@ -136,14 +136,14 @@ function SignLemon() {
 
 function CherryWheels() {
   return (
-    <article aria-labelledby="cherrywheels-title" className="flex flex-wrap-reverse items-center gap-12 rounded-[2rem] border border-line bg-card p-8 sm:p-12">
+    <article aria-labelledby="cherrywheels-title" className="flex flex-wrap-reverse items-center gap-8 rounded-[1.5rem] border border-line bg-card p-5 sm:gap-12 sm:rounded-[2rem] sm:p-12">
       <div className="flex min-w-0 flex-[1_1_27rem] flex-col gap-3.5">
         <img
           src={cherryWheelsCovers}
           alt="Four wheelchairs fitted with CherryWheels designer wheel covers: pastel illustrations, glowing blue spokes, a rainbow flower and a pink mandala"
           className="block h-auto w-full rounded-2xl bg-white"
         />
-        <div className="flex items-center gap-3.5 rounded-2xl bg-oat px-4 py-3.5">
+        <div className="flex flex-col items-start gap-3 rounded-2xl bg-oat px-4 py-3.5 sm:flex-row sm:items-center sm:gap-3.5">
           <div className="flex shrink-0 gap-1.5">
             <AgentAvatar id="crew-1" size={56} />
             <AgentAvatar id="crew-2" size={56} bg="#F0DDD4" body="#B0533C" collar="#E7C96B" bulb="#75608F" cheeks={false} />
@@ -154,12 +154,12 @@ function CherryWheels() {
       </div>
       <div className="flex min-w-0 flex-[1_1_25rem] flex-col gap-5">
         <div className="flex flex-wrap items-center gap-3.5">
-          <h3 id="cherrywheels-title" className="font-display text-[2.8rem] leading-none tracking-tight text-clay">
+          <h3 id="cherrywheels-title" className="font-display text-[2rem] leading-none tracking-tight text-clay sm:text-[2.8rem]">
             CherryWheels
           </h3>
           <span className="rounded-full bg-[#F0DDD4] px-3 py-1.5 text-xs font-semibold text-[#7E3626]">Co-founder</span>
         </div>
-        <p className="text-xl leading-snug">Designer wheel covers that champion accessibility, self-expression and confidence for wheelchair users.</p>
+        <p className="text-lg leading-snug sm:text-xl">Designer wheel covers that champion accessibility, self-expression and confidence for wheelchair users.</p>
         <p className="text-muted">
           A women-founded social venture. I co-founded it and lead the product end to end, from design and e-commerce to
           growth, and I use AI agents to automate how we run the business.
@@ -183,8 +183,8 @@ function CherryWheels() {
 
 export function CaseStudiesSection() {
   return (
-    <section id="work" aria-labelledby="work-title" className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pb-24 sm:px-8">
-      <h2 id="work-title" className="mb-2 font-display text-4xl tracking-tight">
+    <section id="work" aria-labelledby="work-title" className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pb-14 sm:gap-6 sm:px-8 sm:pb-24">
+      <h2 id="work-title" className="mb-1 font-display text-3xl tracking-tight sm:mb-2 sm:text-4xl">
         Case studies
       </h2>
       <SignLemon />
